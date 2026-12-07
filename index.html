@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Dharma</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Plan: Kurkuma-Papier und Mönchsrot. Rot für Handlung und Auswahl, Kurkumagold für Fortschritt, Tinte in dunklem Rotbraun. Dunkel: Ochsenblut-Schwarz mit Kurkuma als Akzent. Layout: eine Spalte, untere Tabs, Leseansicht als Vollbild. */
+:root{--bg:#f4e6bf;--card:#fbf3dd;--ink:#2b1411;--mute:#6b4a3d;--line:#e0cb98;--acc:#8e1b1b;--acc-ink:#ffffff;--gold:#d29200;--heart:#b3201a;--serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0d0b;--card:#2a1613;--ink:#f3e6d0;--mute:#c9ac92;--line:#4b2b23;--acc:#f0b429;--acc-ink:#2a1200;--gold:#f0b429;--heart:#ff7d66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b0d0b;--card:#2a1613;--ink:#f3e6d0;--mute:#c9ac92;--line:#4b2b23;--acc:#f0b429;--acc-ink:#2a1200;--gold:#f0b429;--heart:#ff7d66;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto}
+#view{flex:1;overflow-y:auto;padding:20px 16px 28px;-webkit-overflow-scrolling:touch}
+nav.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);position:relative;z-index:6}
+nav.tabs button{flex:1;border:0;background:none;padding:12px 4px 14px;font-size:14px;color:var(--mute);font-weight:500}
+nav.tabs button[aria-current="page"]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--gold)}
+.eyebrow{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.title{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.verse{font-family:var(--serif);font-size:22px;line-height:1.45}
+.verse.prose{font-size:18px}
+.ref{font-size:14px;color:var(--mute);margin-top:10px}
+.row{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.row.sp{justify-content:space-between}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;white-space:nowrap;font-weight:500;min-height:44px}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.heart{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--mute);flex:none}
+.heart[aria-pressed="true"]{color:var(--heart)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.item{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.item:last-child{border-bottom:0}
+.item .main{flex:1;min-width:0}
+.item .name{font-weight:500;overflow-wrap:anywhere}
+.item .sub{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--acc-ink)}
+.chk.on{background:var(--gold);border-color:var(--gold);color:#2a1200}
+.wheel{width:34px;height:34px;flex:none;color:var(--acc)}
+.hd{display:flex;align-items:center;gap:12px}
+.card.verse-card{border-left:5px solid var(--gold)}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+#reader{position:fixed;top:0;left:0;right:0;bottom:var(--nav,56px);background:var(--bg);display:none;flex-direction:column;z-index:5;max-width:640px;margin:0 auto}
+#reader.open{display:flex}
+#rtop{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+#rtop .rt{flex:1;min-width:0;text-align:center;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:0;background:none;min-width:44px;height:44px;font-size:17px;font-weight:700;color:var(--ink)}
+#rbody{flex:1;overflow-y:auto;padding:22px 20px 40px}
+.para{display:flex;gap:6px;align-items:flex-start;margin-bottom:14px}
+.para .t{flex:1;min-width:0;font-family:var(--serif);line-height:1.6}
+.para .n{font-size:13px;color:var(--mute);min-width:44px;padding-top:.55em;font-family:var(--sans)}
+.para.v .t{padding-left:2px}
+.subh{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--acc);margin:26px 0 12px;text-wrap:balance}
+.para .t.l{line-height:1.55}
+.more{margin-top:12px;width:100%}
+.note{font-size:13px;color:var(--mute)}
+.src{line-height:1.5;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;display:none}
+.empty{padding:28px 8px;text-align:center;color:var(--mute)}
+.gh{padding:10px 16px;background:var(--bg);font-size:13px;font-weight:700;color:var(--acc);border-bottom:1px solid var(--line);position:sticky;top:0}
+.sect{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:6px 2px -4px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:10px;margin-top:10px;resize:vertical}
+.ext{display:inline-block;margin-top:6px;font-size:14px}
+
+#cardov{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+#cardov.open{display:flex}
+.cbar{display:flex;align-items:center;height:52px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:600}
+.cbar .rt{flex:1;text-align:center}
+.cprev{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.cprev img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 6px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.cact{display:flex;gap:10px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+.cact .btn{flex:1;justify-content:center}
+.chint{font-size:12px;color:var(--mute);text-align:center;padding:0 14px 2px}
+.acol{display:flex;flex-direction:column;align-items:center;flex:none}
+.imgb{border:0;background:none;color:var(--mute);min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
+.imgb svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Hauptmenü">
+    <button id="tab-heute" data-go="heute">Heute</button>
+    <button id="tab-bibliothek" data-go="bibliothek">Bibliothek</button>
+    <button id="tab-gespeichert" data-go="gespeichert">Gespeichert</button>
+  </nav>
+</div>
+<section id="reader" aria-label="Lesen">
+  <div id="rtop">
+    <button class="ib" id="rback" aria-label="Zurück">←</button>
+    <div class="rt" id="rtitle"></div>
+    <button class="ib" id="rsmaller" aria-label="Schrift kleiner">A−</button>
+    <button class="ib" id="rbigger" aria-label="Schrift größer">A+</button>
+  </div>
+  <div id="rbody"></div>
+</section>
+<div id="cardov" role="dialog" aria-modal="true" aria-label="Bild erstellen">
+  <div class="cbar"><button class="ib" id="cclose" aria-label="Schließen">←</button><div class="rt">Als Bild teilen</div><span style="width:44px"></span></div>
+  <div class="cprev"><img id="cimg" alt="Vorschau des Bildes"></div>
+  <div class="chint" id="chint">Bild lang drücken, um es zu speichern.</div>
+  <div class="chips" id="cbgs" aria-label="Hintergrund"></div>
+  <div class="chips" id="cfmts" aria-label="Format"></div>
+  <div class="cact"><button class="btn" id="csave">Speichern</button><button class="btn pri" id="cshare">Teilen</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const COLS=[
+ {k:'mn',n:'Majjhima Nikāya',s:'Mittlere Lehrreden',c:152},
+ {k:'dn',n:'Dīgha Nikāya',s:'Lange Lehrreden',c:34},
+ {k:'sn',n:'Saṃyutta Nikāya',s:'Nach Themen geordnete Lehrreden',c:1937},
+ {k:'an',n:'Aṅguttara Nikāya',s:'Nach Zahlen geordnet, Einerreihe bis Elferreihe',c:2033},
+ {k:'dhp',n:'Dhammapada',s:'Verse vom Pfad der Lehre, 423 Verse in Kapiteln',c:26},
+ {k:'kp',n:'Khuddakapāṭha',s:'Kleine Lesung: Zuflucht, Regeln, Güte, Segen',c:9},
+ {k:'snp',n:'Suttanipāta',s:'Verslehrreden, teils sehr alt',c:73},
+ {k:'ud',n:'Udāna',s:'Innige Sprüche mit Rahmengeschichte',c:80},
+ {k:'iti',n:'Itivuttaka',s:'So wurde es gesagt',c:112},
+ {k:'thag',n:'Theragāthā',s:'Strophen der Mönche',c:264},
+ {k:'thig',n:'Therīgāthā',s:'Strophen der Nonnen',c:73}
+];
+const SECT=[{n:'Lehrreden',ks:['mn','dn','sn','an']},{n:'Verse und Kurztexte',ks:['dhp','kp','snp','ud','iti','thag','thig']}];
+const PATHS=[
+ {n:'Einstieg',d:'Zuflucht, erste Verse, Güte und die erste Lehrrede.',ids:['kp1','dhp1','an3.65','mn61','snp1.8','an8.54','an5.57','mn19','sn56.11']},
+ {n:'Kernlehre',d:'Vier Edle Wahrheiten, abhängiges Entstehen, Nicht-Selbst.',ids:['sn56.11','mn9','sn12.1','sn12.2','sn12.20','sn12.15','sn22.59','sn22.95','sn35.28','mn38']},
+ {n:'Meditation und Achtsamkeit',d:'Atem, Körper, Gedanken und der Pfeil des Schmerzes.',ids:['mn20','mn62','mn118','sn54.13','mn10','sn47.42','sn36.6','mn119','mn117']},
+ {n:'Ethik und Alltag',d:'Für Laien: Rede, Beruf, Geld, Familie, Taten.',ids:['an5.198','an5.177','an4.62','an8.54','an5.41','an4.55','snp2.4','dn31','mn41','mn135']},
+ {n:'Gleichnisse',d:'Kobra, Säge, Termitenhügel, Schaumklumpen und andere Bilder.',ids:['mn22','mn63','mn21','mn23','mn29','mn7','sn22.95','sn35.238','sn12.65','an3.100','ud6.4']},
+ {n:'Trost und Tod',d:'Vergänglichkeit, Alter, Krankheit und Abschied.',ids:['an5.57','an6.19','snp3.8','dhp146','sn15.3','ud5.2','sn36.6','sn22.1','sn55.54','mn143','thag1.20']},
+ {n:'Lebensgeschichte des Buddha',d:'Von der Geburt bis zum Erlöschen, in zeitlicher Folge. DN 16 ist sehr lang.',ids:['mn123','mn26','mn36','mn4','ud1.1','ud1.2','ud1.3','sn6.1','sn56.11','ud6.1','dn16']}
+];
+const byK=Object.fromEntries(COLS.map(c=>[c.k,c]));
+let META={counts:{},names:{}};
+const cache={};
+let S={read:{},min:{},saved:[],last:null,days:[],size:1};
+try{const r=localStorage.getItem('dhammatag-v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function persist(){try{localStorage.setItem('dhammatag-v1',JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',1800)}
+async function col(k){
+  if(cache[k])return cache[k];
+  const r=await fetch(''+k+'.json');
+  if(!r.ok)throw new Error('Laden fehlgeschlagen');
+  const a=await r.json();
+  const map=new Map(a.map((t,i)=>{t.i=i;return [t.id,t]}));
+  return cache[k]={a,map};
+}
+const slug=id=>id.replace(/\./g,'-d-');
+const unslug=s=>s.replace(/-d-/g,'.');
+const kOf=id=>id.match(/^[a-z]+/)[0];
+const gl=g=>Array.isArray(g)?g:[g.h];
+const keyOf2=(id,g)=>id+'#'+g[0].slice(0,40);
+const mins=t=>Math.max(1,Math.round((t.w||0)/200));
+function lowStart(g){const s=g.slice(1).map(x=>x.replace(/^[„‚“‘"'(…\s]+/,''));return s.filter(x=>/^\p{Ll}/u.test(x)).length/Math.max(1,s.length)}
+function isLines(g,k){
+  if(k==='dhp'||k==='thag'||k==='thig')return true;
+  const avg=g.reduce((n,x)=>n+x.length,0)/g.length;
+  if(g.length>=3){if(avg>=64)return false;return lowStart(g)>=(k==='snp'||k==='kp'?0.2:0.34)}
+  if(g.length===2)return avg<80&&lowStart(g)>=0.5;
+  return false;
+}
+function dhpStart(t){const m=t.l.match(/(\d+)/);return m?+m[1]:1}
+function refOf(t,gi){
+  if(kOf(t.id)==='dhp')return 'Dhp '+(dhpStart(t)+gi);
+  const n=t.g.slice(0,gi+1).filter(x=>Array.isArray(x)).length;
+  return t.l+', Abschnitt '+n;
+}
+function dayNo(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function todayStr(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function streak(){
+  const set=new Set(S.days);let n=0;const d=new Date();
+  const f=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  if(!set.has(f(d)))d.setDate(d.getDate()-1);
+  while(set.has(f(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function isSaved(key){return S.saved.some(x=>x.key===key)}
+function toggleSave(item){
+  const i=S.saved.findIndex(x=>x.key===item.key);
+  if(i>=0){S.saved.splice(i,1);toast('Entfernt')}else{item.at=todayStr();item.note='';S.saved.unshift(item);toast('Gespeichert')}
+  persist();
+}
+async function copyText(txt,ok){
+  try{await navigator.clipboard.writeText(txt);toast(ok||'Kopiert')}catch(e){toast('Kopieren nicht möglich, bitte markieren')}
+}
+function shareText(lines,ref){return lines.join('\n')+'\n'+ref+' (Übers. Sabbamitta, SuttaCentral)'}
+function markRead(t){
+  S.read[t.id]=todayStr();S.min[t.id]=mins(t);
+  if(!S.days.includes(todayStr()))S.days.push(todayStr());persist();
+}
+function unmarkRead(id){delete S.read[id];delete S.min[id];persist()}
+function pctRead(k){
+  const n=Object.keys(S.read).filter(id=>kOf(id)===k).length;
+  const c=META.counts[k]||byK[k].c;
+  return {n,c,p:Math.min(100,Math.round(n/c*100))};
+}
+const totalMin=()=>Object.values(S.min).reduce((a,b)=>a+b,0);
+
+/* ---------- Heute ---------- */
+const NAMEN=/Buddha|Brahman|Mönch|Nonne|Asket|Māra|Atula|Yama|Gotama|Erwachte|Vollendete/;
+async function vHeute(){
+  view.innerHTML='<div class="empty">Lädt …</div>';
+  const {a}=await col('dhp');
+  const pool=[];
+  a.forEach(t=>t.g.forEach((g,gi)=>{
+    const nr=dhpStart(t)+gi,txt=g.join(' '),w=txt.split(/\s+/).length;
+    if(nr<383&&w>=12&&w<=45&&!NAMEN.test(txt))pool.push({t,gi,g});
+  }));
+  const v=pool[dayNo()%pool.length];
+  const ref=refOf(v.t,v.gi),key=keyOf2(v.t.id,v.g);
+  const stk=streak();
+  let last='';
+  if(S.last&&S.last.id){
+    const lt=await col(kOf(S.last.id)).then(c=>c.map.get(S.last.id)).catch(()=>null);
+    if(lt)last=`<button class="item card" style="border-radius:14px;border:1px solid var(--line)" data-open="${esc(lt.id)}"><div class="main"><div class="eyebrow">Weiterlesen</div><div class="name">${esc(lt.l)}, ${esc(lt.t.split(' · ').pop())}</div><div class="bar"><i style="width:${Math.round((S.last.frac||0)*100)}%"></i></div></div><span aria-hidden="true">→</span></button>`;
+  }
+  view.innerHTML=`<div class="stack">
+   <div class="hd"><svg class="wheel" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="4" fill="currentColor"/><path d="M20 3v13M20 24v13M3 20h13M24 20h13M8 8l9 9M23 23l9 9M32 8l-9 9M17 23l-9 9"/></svg><div><div class="eyebrow">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1 class="title">Vers des Tages</h1></div></div>
+   <div class="card verse-card"><div class="verse">${v.g.map(esc).join('<br>')}</div><div class="ref">${esc(ref)}, ${esc(v.t.t.split(' · ')[1]||'')}</div>
+     <div class="row sp" style="margin-top:8px"><button class="heart" id="hv" aria-pressed="${isSaved(key)}" aria-label="Vers speichern">${isSaved(key)?'♥':'♡'}</button><button class="btn" id="cv">Kopieren</button><button class="btn" id="iv">Als Bild</button><button class="btn pri" data-open="${esc(v.t.id)}">Kapitel lesen</button></div></div>
+   ${last}
+   <button class="item card" style="border-radius:14px;border:1px solid var(--line)" data-go="bibliothek"><div class="main"><div class="name">Lesepfade</div><div class="sub">Einstieg, Kernlehre, Meditation und mehr</div></div><span aria-hidden="true">→</span></button>
+   <div class="stats"><div class="stat"><b>${Object.keys(S.read).length}</b><span>Texte gelesen</span></div><div class="stat"><b>${totalMin()}</b><span>Minuten gelesen</span></div><div class="stat"><b>${stk}</b><span>Tage in Folge</span></div></div>
+   <p class="note">Der Vers des Tages wechselt täglich. Er stammt aus dem Dhammapada, ohne die Verse mit Eigennamen und ohne die Brahmanen-Reihe am Ende. Fortschritt und Lieblingsverse bleiben auf diesem Gerät im Browser gespeichert.</p>
+   <p class="note"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </div>`;
+  $('#hv').onclick=e=>{toggleSave({key,id:v.t.id,first:v.g[0].slice(0,40),ref,lines:v.g,title:v.t.t});const on=isSaved(key);e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'♥':'♡'};
+  $('#cv').onclick=()=>copyText(shareText(v.g,ref));
+  $('#iv').onclick=()=>openCard(v.g,ref);
+}
+
+/* ---------- Bibliothek ---------- */
+function vBib(){
+  const row=c=>{const p=pctRead(c.k);return `<button class="item" data-col="${c.k}"><div class="main"><div class="name">${esc(c.n)}</div><div class="sub">${esc(c.s)} · ${p.c} ${c.k==='dhp'?'Kapitel':'Texte'}</div><div class="bar"><i style="width:${p.p}%"></i></div></div><div class="sub" style="text-align:right;font-variant-numeric:tabular-nums">${p.n}<br>gelesen</div></button>`};
+  view.innerHTML=`<div class="stack"><div><div class="eyebrow">Deutsche Übersetzung von Anagarika Sabbamitta</div><h1 class="title">Bibliothek</h1></div>
+  <div class="sect">Lesepfade</div>
+  <div class="list">${PATHS.map((p,i)=>`<button class="item" data-pfad="${i}"><div class="main"><div class="name">${esc(p.n)}</div><div class="sub">${esc(p.d)}</div></div><div class="sub" style="text-align:right">${p.ids.length} Texte</div></button>`).join('')}</div>
+  <p class="note" style="margin-top:-6px">Eine Auswahl, kein Lehrplan. Der Rest steht in den Sammlungen.</p>
+  ${SECT.map(sc=>`<div class="sect">${sc.n}</div><div class="list">${sc.ks.map(k=>row(byK[k])).join('')}</div>`).join('')}
+  <p class="note">Quelle: SuttaCentral (bilara-data), Lizenz CC0. Die Übersetzung ist modern und frei formuliert, Fachbegriffe sind oft anders wiedergegeben als in wörtlichen Fassungen. Zum Beispiel steht in Dhp 1 "Absicht" für das Pāli mano, meist mit "Geist" übersetzt. Auf jeder Leseseite führt ein Link zum Pāli-Text und zu den Parallelen auf SuttaCentral.</p></div>`;
+}
+let colState={q:'',n:150};
+async function vCol(k){
+  const c=byK[k];
+  view.innerHTML='<div class="empty">Lädt …</div>';
+  let data;try{data=await col(k)}catch(e){view.innerHTML='<div class="empty">Die Texte konnten nicht geladen werden. Bitte Seite neu laden.</div>';return}
+  const grouped=k==='sn'||k==='an';
+  const draw=()=>{
+    const q=colState.q.trim().toLowerCase();
+    let arr=data.a;
+    if(q)arr=arr.filter(t=>t.l.toLowerCase().includes(q)||t.t.toLowerCase().includes(q)||t.g.some(g=>gl(g).join(' ').toLowerCase().includes(q)));
+    const shown=arr.slice(0,colState.n);
+    let prev='',h='';
+    shown.forEach(t=>{
+      if(grouped&&!q&&t.grp!==prev){prev=t.grp;h+=`<div class="gh">${k==='sn'?'SN':'AN'} ${t.grp.replace(/\D/g,'')} · ${esc((META.names||{})[t.grp]||'')}</div>`}
+      h+=`<button class="item" data-open="${esc(t.id)}"><span class="chk ${S.read[t.id]?'on':''}">${S.read[t.id]?'✓':''}</span><div class="main"><div class="name">${esc(t.l)}</div><div class="sub">${esc(t.t)} · ${mins(t)} Min.</div></div></button>`;
+    });
+    $('#clist').innerHTML=shown.length?h:'<div class="empty">Nichts gefunden.</div>';
+    $('#cmore').style.display=arr.length>shown.length?'block':'none';
+    $('#cmore').textContent=`Mehr anzeigen (${arr.length-shown.length} weitere)`;
+  };
+  const p=pctRead(k);
+  view.innerHTML=`<div class="stack"><div><button class="btn" data-go="bibliothek" style="margin-bottom:12px">← Bibliothek</button><div class="eyebrow">${esc(c.s)}</div><h1 class="title">${esc(c.n)}</h1><div class="bar"><i style="width:${p.p}%"></i></div><div class="note" style="margin-top:6px">${p.n} von ${p.c} gelesen</div></div>
+  <input type="search" id="cq" placeholder="Titel, Nummer oder Stichwort suchen" value="${esc(colState.q)}" aria-label="Suchen">
+  <div class="list" id="clist"></div><button class="btn more" id="cmore"></button></div>`;
+  $('#cq').oninput=e=>{colState.q=e.target.value;colState.n=150;draw()};
+  $('#cmore').onclick=()=>{colState.n+=200;draw()};
+  draw();
+}
+
+/* ---------- Pfade ---------- */
+async function vPfad(i){
+  const p=PATHS[i];if(!p){location.hash='bibliothek';return}
+  view.innerHTML='<div class="empty">Lädt …</div>';
+  const ks=[...new Set(p.ids.map(kOf))];
+  let ds;try{ds=await Promise.all(ks.map(col))}catch(e){view.innerHTML='<div class="empty">Die Texte konnten nicht geladen werden.</div>';return}
+  const m=Object.fromEntries(ks.map((k,j)=>[k,ds[j]]));
+  const items=p.ids.map(id=>m[kOf(id)].map.get(id)).filter(Boolean);
+  const tot=items.reduce((a,t)=>a+mins(t),0);
+  const done=items.filter(t=>S.read[t.id]).length;
+  view.innerHTML=`<div class="stack"><div><button class="btn" data-go="bibliothek" style="margin-bottom:12px">← Bibliothek</button><div class="eyebrow">Lesepfad</div><h1 class="title">${esc(p.n)}</h1><p class="note" style="margin:8px 0 0">${esc(p.d)} Etwa ${tot} Minuten, ${done} von ${items.length} gelesen.</p></div>
+  <div class="list">${items.map((t,j)=>`<button class="item" data-open="${esc(t.id)}" data-path="${i}:${j}"><span class="chk ${S.read[t.id]?'on':''}">${S.read[t.id]?'✓':''}</span><div class="main"><div class="name">${esc(t.l)}</div><div class="sub">${esc(t.t.split(' · ').pop())} · ${mins(t)} Min.</div></div></button>`).join('')}</div>
+  <p class="note">Eine Auswahl, kein Lehrplan. Texte über Tod und Krankheit stehen im Pfad "Trost und Tod".</p></div>`;
+}
+
+/* ---------- Gespeichert ---------- */
+function vSaved(){
+  const tools=`<div class="card"><div class="row" style="flex-wrap:wrap"><button class="btn" id="exp">Daten kopieren</button><button class="btn" id="imp">Daten einfügen</button></div><div id="impbox" style="display:none"><textarea id="impta" rows="4" placeholder="Kopierte Daten hier einfügen"></textarea><button class="btn pri" id="impgo" style="margin-top:10px">Übernehmen</button></div><p class="note" style="margin:10px 0 0">Alles liegt nur in diesem Browser. Kopiere die Daten gelegentlich weg, um sie auf ein anderes Gerät zu holen.</p></div>`;
+  if(!S.saved.length){view.innerHTML=`<div class="stack"><h1 class="title">Gespeichert</h1><div class="empty">Noch keine Lieblingsverse.<br>Tippe beim Lesen auf das Herz neben einem Vers oder Abschnitt.</div>${tools}</div>`}
+  else view.innerHTML=`<div class="stack"><div><div class="eyebrow">${S.saved.length} gespeichert</div><h1 class="title">Gespeichert</h1></div>${S.saved.map((s,i)=>`<div class="card"><div class="verse ${s.lines.length>6||s.lines.join('').length>260?'prose':''}">${s.lines.map(esc).join('<br>')}</div><div class="ref">${esc(s.ref)}, ${esc((s.title||'').split(' · ').pop())}</div><textarea data-note="${i}" rows="2" placeholder="Eigene Notiz" aria-label="Notiz">${esc(s.note||'')}</textarea><div class="row sp" style="margin-top:8px"><button class="btn" data-copy="${i}">Kopieren</button><button class="btn" data-card="${i}">Als Bild</button><button class="btn" data-open="${esc(s.id)}" data-first="${i}">Im Text lesen</button><button class="heart" data-unsave="${i}" aria-label="Entfernen" aria-pressed="true">♥</button></div></div>`).join('')}${tools}</div>`;
+  $('#exp').onclick=()=>copyText(JSON.stringify({v:1,read:S.read,min:S.min,saved:S.saved,days:S.days}),'Daten kopiert');
+  $('#imp').onclick=()=>{const b=$('#impbox');b.style.display=b.style.display==='none'?'block':'none'};
+  $('#impgo').onclick=()=>{
+    try{
+      const d=JSON.parse($('#impta').value);
+      if(!d||typeof d!=='object'||!d.saved||!d.read)throw 0;
+      Object.assign(S.read,d.read);Object.assign(S.min,d.min||{});
+      d.saved.forEach(x=>{if(x&&x.key&&!isSaved(x.key))S.saved.push(x)});
+      (d.days||[]).forEach(x=>{if(!S.days.includes(x))S.days.push(x)});
+      persist();toast('Daten übernommen');vSaved();
+    }catch(e){toast('Die Daten sind nicht lesbar')}
+  };
+}
+
+const KHUD=['dhp','kp','snp','ud','iti','thag','thig'];
+function srcText(t,k){
+  const c=COLS.find(x=>x.k===k);const uid=t.u||t.id;
+  const nik=KHUD.includes(k)?'Khuddaka Nikāya':c.n;
+  const url='suttacentral.net/'+uid+'/de/sabbamitta';
+  const title=t.t.split(' · ').slice(-1)[0].replace(/^\d+\.\s*/,'');
+  return esc(c.n+', '+t.l+', "'+title+'". Aus dem Sutta Piṭaka, '+nik+'. Pāli-Text: Mahāsaṅgīti-Ausgabe (Burmesische Sechste Synode). Deutsche Übersetzung: Anagarika Sabbamitta. Veröffentlicht auf SuttaCentral unter CC0.')+' <a class="ext" style="display:inline" href="https://'+url+'" target="_blank" rel="noopener">'+esc(url)+'</a>';
+}
+/* ---------- Leser ---------- */
+let cur=null,pathCtx=null;
+const rb=$('#rbody');
+async function openText(id,first){
+  const k=kOf(id);
+  let data;try{data=await col(k)}catch(e){toast('Laden fehlgeschlagen');return}
+  const t=data.map.get(id);if(!t)return;
+  cur={t,k,data};
+  $('#reader').classList.add('open');
+  $('#rtitle').textContent=t.l+' '+t.t.split(' · ')[0];
+  const poem=k==='dhp';
+  const start=poem?dhpStart(t):0;
+  rb.style.fontSize=(18*(S.size||1))+'px';
+  const hasEll=t.g.some(g=>Array.isArray(g)&&g.includes('…'));
+  let h=`<h2 class="title" style="font-size:24px">${esc(t.t.split(' · ').slice(-1)[0]||t.t)}</h2><div class="eyebrow" style="margin:4px 0 22px">${esc(t.l)} · etwa ${mins(t)} Min.</div>`;
+  t.g.forEach((g,gi2)=>{
+    if(!Array.isArray(g)){h+=`<h3 class="subh">${esc(g.h)}</h3>`;return}
+    const key=keyOf2(id,g);const lines=isLines(g,k);
+    h+=`<div class="para ${poem?'v':''}" id="p${gi2}">${poem?`<div class="n">${start+gi2}</div>`:''}<div class="t ${lines?'l':''}">${g.map(esc).join(lines?'<br>':' ')}</div><div class="acol"><button class="heart" data-save="${gi2}" aria-pressed="${isSaved(key)}" aria-label="Abschnitt speichern">${isSaved(key)?'♥':'♡'}</button><button class="imgb" data-img="${gi2}" aria-label="Als Bild teilen">${IMGICON}</button></div></div>`;
+  });
+  let next=data.a[t.i+1];
+  let nextLabel=next?next.l:'';
+  let nextData=data;
+  if(pathCtx&&PATHS[pathCtx.p]&&PATHS[pathCtx.p].ids[pathCtx.i]===id){
+    const nid=PATHS[pathCtx.p].ids[pathCtx.i+1];
+    if(nid){try{const d2=await col(kOf(nid));next=d2.map.get(nid);nextLabel=next?next.l+' (nächster im Pfad)':''}catch(e){next=null}}else next=null;
+  }
+  h+=`<div class="stack" style="margin-top:28px"><button class="btn pri" id="rdone">${S.read[id]?'Gelesen ✓ (tippen zum Zurücknehmen)':'Als gelesen markieren'}</button>${next?`<button class="btn" id="rnext">Weiter: ${esc(nextLabel)}</button>`:''}<a class="ext" href="https://suttacentral.net/${esc(t.u||t.id)}" target="_blank" rel="noopener">Pāli-Text und Parallelen auf SuttaCentral</a><div class="note src"><b>Quelle</b><br>${srcText(t,k)}<br>Übersetzung frei und modern formuliert.${hasEll?' Ein "…" bedeutet, dass im Original hier eine Wiederholung gekürzt ist.':''}</div></div>`;
+  rb.innerHTML=h;
+  rb.scrollTop=0;
+  const gi=first!=null?t.g.findIndex(g=>Array.isArray(g)&&g[0].slice(0,40)===first):-1;
+  if(gi>=0){const el=$('#p'+gi);if(el){el.scrollIntoView({block:'center'});el.style.outline='2px solid var(--acc)';el.style.outlineOffset='4px'}}
+  else if(S.last&&S.last.id===id&&S.last.frac>0.02&&S.last.frac<0.98){requestAnimationFrame(()=>{rb.scrollTop=S.last.frac*(rb.scrollHeight-rb.clientHeight)})}
+  S.last={id,frac:S.last&&S.last.id===id?S.last.frac:0};persist();
+  $('#rdone').onclick=()=>{
+    if(S.read[id]){unmarkRead(id)}else{markRead(t);toast('Als gelesen markiert')}
+    $('#rdone').textContent=S.read[id]?'Gelesen ✓ (tippen zum Zurücknehmen)':'Als gelesen markieren';
+  };
+  if(next)$('#rnext').onclick=()=>{
+    if(!S.read[id])markRead(t);
+    if(pathCtx&&PATHS[pathCtx.p]&&PATHS[pathCtx.p].ids[pathCtx.i]===id)pathCtx.i++;
+    location.hash='lesen-'+slug(next.id);
+  };
+}
+rb.addEventListener('scroll',()=>{
+  if(!cur)return;
+  const m=rb.scrollHeight-rb.clientHeight;if(m<=0)return;
+  clearTimeout(rb.h);rb.h=setTimeout(()=>{S.last={id:cur.t.id,frac:Math.min(1,rb.scrollTop/m)};persist()},300);
+});
+rb.addEventListener('click',e=>{
+  const im=e.target.closest('[data-img]');if(im&&cur){const gi=+im.dataset.img;openCard(cur.t.g[gi],refOf(cur.t,gi));return}
+  const b=e.target.closest('[data-save]');if(!b||!cur)return;
+  const gi=+b.dataset.save,t=cur.t,g=t.g[gi];
+  const key=keyOf2(t.id,g);
+  toggleSave({key,id:t.id,first:g[0].slice(0,40),ref:refOf(t,gi),lines:g,title:t.t});
+  const on=isSaved(key);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡';
+});
+function closeReader(){$('#reader').classList.remove('open');cur=null}
+$('#rback').onclick=()=>{if(history.length>1&&location.hash.startsWith('#lesen'))history.back();else location.hash='heute'};
+function bumpSize(d){S.size=Math.max(.8,Math.min(1.6,Math.round(((S.size||1)+d)*10)/10));rb.style.fontSize=(18*S.size)+'px';persist()}
+$('#rsmaller').onclick=()=>bumpSize(-.1);$('#rbigger').onclick=()=>bumpSize(.1);
+
+/* ---------- Bildkarten ---------- */
+const APPNAME='Daily Dharma';
+const CBG=[
+ {k:'kurkuma',n:'Kurkuma',a:'#f4bd3c',b:'#d58a00',ink:'#2b1411',acc:'#8e1b1b',orn:'rgba(142,27,26,.17)'},
+ {k:'rot',n:'Mönchsrot',a:'#a32121',b:'#5c0e10',ink:'#fbeccb',acc:'#f0b429',orn:'rgba(240,180,41,.2)'},
+ {k:'nacht',n:'Nacht',a:'#2d1511',b:'#150908',ink:'#f3e6d0',acc:'#f0b429',orn:'rgba(240,180,41,.17)'},
+ {k:'papier',n:'Papier',a:'#f7ebc8',b:'#ecd9a2',ink:'#2b1411',acc:'#8e1b1b',orn:'rgba(142,27,26,.16)'}
+];
+const CFM=[{k:'hoch',n:'Hochformat 4:5',w:1080,h:1350},{k:'quad',n:'Quadrat',w:1080,h:1080},{k:'story',n:'Story 9:16',w:1080,h:1920}];
+let cardData=null,cardBlob=null,cardUrl=null,cardBusy=0;
+function cardLines(lines){const j=lines.join(' ');return(lines.length<=6&&j.length<=260)?lines.slice():[j]}
+function wheelD(c,x,y,r,lw,col){
+  c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c.lineCap='round';
+  c.beginPath();c.arc(x,y,r,0,7);c.stroke();
+  c.beginPath();c.arc(x,y,r*.8,0,7);c.stroke();
+  c.beginPath();c.arc(x,y,r*.14,0,7);c.fill();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,co=Math.cos(a),si=Math.sin(a);
+    c.beginPath();c.moveTo(x+co*r*.14,y+si*r*.14);c.lineTo(x+co*r*.8,y+si*r*.8);c.stroke();
+    c.beginPath();c.arc(x+co*r*.9,y+si*r*.9,Math.max(1.5,r*.035),0,7);c.fill()}
+  c.restore()}
+function lotusD(c,x,y,sz,col,lw){
+  c.save();c.translate(x,y);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c.lineJoin='round';
+  [-72,72,-36,36,0].forEach(a=>{c.save();c.rotate(a*Math.PI/180);c.beginPath();c.moveTo(0,0);
+    c.quadraticCurveTo(sz*.36,-sz*.45,0,-sz);c.quadraticCurveTo(-sz*.36,-sz*.45,0,0);c.globalAlpha=.35;c.fill();c.globalAlpha=1;c.stroke();c.restore()});
+  c.restore()}
+function ensoD(c,x,y,r,lw,col,alpha){
+  const sz=Math.ceil(2*(r+lw)),t=document.createElement('canvas');t.width=t.height=sz;const q=t.getContext('2d');
+  q.strokeStyle=col;q.lineCap='round';const m=sz/2;
+  for(let i=0;i<14;i++){q.lineWidth=lw*(1-i*.055);q.beginPath();q.arc(m,m,r+(i%3-1)*1.5,-.45*Math.PI+i*.012,1.5*Math.PI-i*.03);q.stroke()}
+  c.save();c.globalAlpha=alpha;c.drawImage(t,x-m,y-m);c.restore()}
+function bgD(c,W,H,p){
+  const g=c.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,p.a);g.addColorStop(1,p.b);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();
+  if(p.k==='kurkuma')wheelD(c,W*.86,H*.9,W*.62,8,p.orn);
+  else if(p.k==='rot')lotusD(c,W/2,H*1.02,W*.78,p.orn,6);
+  else if(p.k==='nacht'){c.strokeStyle=p.orn;c.lineWidth=2;for(let i=1;i<=9;i++){c.beginPath();c.arc(W/2,H/2,i*W*.075,0,7);c.stroke()}
+    c.fillStyle=p.orn;for(let i=0;i<24;i++){const a=i*Math.PI/12;c.beginPath();c.arc(W/2+Math.cos(a)*W*.675,H/2+Math.sin(a)*W*.675,5,0,7);c.fill()}}
+  else ensoD(c,W*.5,H*.56,W*.5,34,'#8e1b1b',.1);
+  c.restore();
+  c.save();c.strokeStyle=p.acc;c.globalAlpha=.55;c.lineWidth=3;c.strokeRect(44,44,W-88,H-88);c.lineWidth=1;c.strokeRect(58,58,W-116,H-116);c.restore();
+}
+function wrapU(c,txt,maxW){const out=[];let cur='';for(const w of txt.split(' ')){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
+function fitText(c,units,maxW,maxH,maxFs){
+  const fam='"Literata",Georgia,serif';
+  for(let fs=maxFs;fs>=30;fs-=2){c.font=`600 ${fs}px ${fam}`;const lh=fs*1.4;let L=[];units.forEach(u=>L.push(...wrapU(c,u,maxW)));if(L.length*lh<=maxH)return{fs,lh,L,cut:false}}
+  const fs=30,lh=42;c.font=`600 ${fs}px ${fam}`;let L=[];units.forEach(u=>L.push(...wrapU(c,u,maxW)));const n=Math.floor(maxH/lh);L=L.slice(0,n);L[n-1]=L[n-1].replace(/[ ,.;:!?]*$/,'')+' …';return{fs,lh,L,cut:true}}
+let fontsP=null;
+function cardFonts(){if(!fontsP)fontsP=Promise.race([Promise.all([document.fonts.load('600 40px Literata'),document.fonts.load('700 30px Figtree'),document.fonts.load('500 24px Figtree')]).catch(()=>0),new Promise(r=>setTimeout(r,1500))]);return fontsP}
+async function drawCard(canvas,d,p,f){
+  await cardFonts();
+  const W=f.w,H=f.h;canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');
+  bgD(c,W,H,p);
+  const ey=f.k==='story'?250:170;
+  wheelD(c,W/2,ey,46,4,p.acc);
+  const top=ey+90,bot=H-250,maxW=W-2*150,maxH=bot-top;
+  const r=fitText(c,cardLines(d.lines),maxW,maxH,f.k==='story'?66:60);
+  c.fillStyle=p.ink;c.textAlign='center';c.textBaseline='middle';c.font=`600 ${r.fs}px "Literata",Georgia,serif`;
+  const th=r.L.length*r.lh,y0=top+(maxH-th)/2+r.lh/2;
+  r.L.forEach((l,i)=>c.fillText(l,W/2,y0+i*r.lh));
+  c.fillStyle=p.acc;c.fillRect(W/2-40,H-218,80,3);
+  c.fillStyle=p.acc;c.font='700 34px "Figtree",system-ui,sans-serif';c.fillText(d.ref,W/2,H-170);
+  c.fillStyle=p.ink;c.globalAlpha=.7;c.font='500 26px "Figtree",system-ui,sans-serif';
+  c.fillText('Übersetzung: Anagarika Sabbamitta, SuttaCentral, CC0',W/2,H-126);
+  c.fillText(APPNAME,W/2,H-90);c.globalAlpha=1;
+  return r.cut;
+}
+async function renderCard(){
+  try{await renderCard0()}catch(e){console.error('RC '+e.message)}}
+async function renderCard0(){
+  if(!cardData)return;const my=++cardBusy;
+  const p=CBG.find(x=>x.k===S.cbg)||CBG[0],f=CFM.find(x=>x.k===S.cfmt)||CFM[0];
+  const cv=document.createElement('canvas');const cut=await drawCard(cv,cardData,p,f);
+  if(my!==cardBusy)return;
+  const du=cv.toDataURL('image/png');
+  const bin=atob(du.split(',')[1]),u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+  const blob=new Blob([u8],{type:'image/png'});
+  if(cardUrl)URL.revokeObjectURL(cardUrl);cardBlob=blob;cardUrl=URL.createObjectURL(blob);$('#cimg').src=cardUrl;
+  if(cut)toast('Text gekürzt, wähle einen kürzeren Abschnitt');
+}
+function chipRow(el,items,key){
+  el.innerHTML=items.map(x=>`<button class="chip" data-v="${x.k}" aria-pressed="${S[key]===x.k||(!S[key]&&x===items[0])}">${esc(x.n)}</button>`).join('');
+}
+function openCard(lines,ref){
+  cardData={lines,ref};
+  chipRow($('#cbgs'),CBG,'cbg');chipRow($('#cfmts'),CFM,'cfmt');
+  $('#cardov').classList.add('open');renderCard();
+}
+function closeCard(){$('#cardov').classList.remove('open');cardData=null}
+$('#cclose').onclick=closeCard;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cardov').classList.contains('open'))closeCard()});
+$('#cbgs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.cbg=b.dataset.v;persist();chipRow($('#cbgs'),CBG,'cbg');renderCard()});
+$('#cfmts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.cfmt=b.dataset.v;persist();chipRow($('#cfmts'),CFM,'cfmt');renderCard()});
+function cardFile(){return new File([cardBlob],'dhamma-tag-'+(cardData.ref||'vers').replace(/[^A-Za-z0-9]+/g,'-')+'.png',{type:'image/png'})}
+$('#cshare').onclick=async()=>{
+  if(!cardBlob)return;const file=cardFile();
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:cardData.ref+' (Übers. Sabbamitta, SuttaCentral)'});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  toast('Teilen geht hier nicht, bitte Bild lang drücken')
+};
+$('#csave').onclick=()=>{
+  if(!cardBlob)return;
+  try{const a=document.createElement('a');a.href=cardUrl;a.download=cardFile().name;document.body.appendChild(a);a.click();a.remove();toast('Bild wird gespeichert')}
+  catch(e){toast('Bild lang drücken zum Speichern')}
+};
+const IMGICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3L15 13l5 4.5"/></svg>';
+
+/* ---------- Routing ---------- */
+let pendingFirst=null;
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  const c=e.target.closest('[data-col]');if(c){colState={q:'',n:150};location.hash='sammlung-'+c.dataset.col;return}
+  const pf=e.target.closest('[data-pfad]');if(pf){location.hash='pfad-'+pf.dataset.pfad;return}
+  const o=e.target.closest('#view [data-open]');if(o){
+    const fi=o.dataset.first;pendingFirst=fi!=null?S.saved[+fi].first:null;
+    if(o.dataset.path){const [p,i]=o.dataset.path.split(':').map(Number);pathCtx={p,i}}else pathCtx=null;
+    location.hash='lesen-'+slug(o.dataset.open);return}
+  const cd=e.target.closest('[data-card]');if(cd){const s=S.saved[+cd.dataset.card];openCard(s.lines,s.ref);return}
+  const cp=e.target.closest('[data-copy]');if(cp){const s=S.saved[+cp.dataset.copy];copyText(shareText(s.lines,s.ref)+(s.note?'\nNotiz: '+s.note:''));return}
+  const u=e.target.closest('[data-unsave]');if(u){S.saved.splice(+u.dataset.unsave,1);persist();vSaved();toast('Entfernt')}
+});
+document.addEventListener('change',e=>{
+  const n=e.target.closest('[data-note]');if(n){S.saved[+n.dataset.note].note=n.value;persist();toast('Notiz gespeichert')}
+});
+function setTab(n){['heute','bibliothek','gespeichert'].forEach(x=>{const b=$('#tab-'+x);if(x===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+async function route(){
+  const h=location.hash.replace(/^#/,'')||'heute';
+  if(h.startsWith('lesen-')){const id=unslug(h.slice(6));if(!view.innerHTML.trim())await vHeute();await openText(id,pendingFirst);pendingFirst=null;return}
+  closeReader();
+  if(h.startsWith('sammlung-')){setTab('bibliothek');await vCol(h.slice(9));view.scrollTop=0;return}
+  if(h.startsWith('pfad-')){setTab('bibliothek');await vPfad(+h.slice(5));view.scrollTop=0;return}
+  if(h==='bibliothek'){setTab('bibliothek');vBib();view.scrollTop=0;return}
+  if(h==='gespeichert'){setTab('gespeichert');vSaved();view.scrollTop=0;return}
+  setTab('heute');await vHeute();view.scrollTop=0;
+}
+addEventListener('hashchange',route);
+function setNav(){document.documentElement.style.setProperty('--nav',document.querySelector('nav.tabs').offsetHeight+'px')}
+setNav();addEventListener('resize',setNav);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setNav);
+(async()=>{try{META=await (await fetch('meta.json')).json()}catch(e){}route()})();
+</script>
+</body>
+</html>
