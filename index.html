@@ -25,7 +25,7 @@ nav.tabs button{flex:1;border:0;background:none;padding:12px 4px 14px;font-size:
 nav.tabs button[aria-current="page"]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--gold)}
 .eyebrow{font-size:13px;color:var(--mute);letter-spacing:.02em}
 .title{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.2}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:18px}
 .stack{display:flex;flex-direction:column;gap:16px}
 .verse{font-family:var(--serif);font-size:22px;line-height:1.45}
 .verse.prose{font-size:18px}
@@ -35,26 +35,26 @@ nav.tabs button[aria-current="page"]{color:var(--acc);font-weight:700;box-shadow
 .vrow{display:flex;gap:10px;align-items:center;margin-top:10px}
 .vrow .btn{flex:1;text-align:center}
 .vread{display:block;width:100%;margin-top:10px;text-align:center}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;white-space:nowrap;font-weight:500;min-height:44px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:0;padding:9px 14px;white-space:nowrap;font-weight:500;min-height:44px}
 .btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .heart{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--mute);flex:none}
 .heart[aria-pressed="true"]{color:var(--heart)}
-.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--card)}
 .item{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
 .item:last-child{border-bottom:0}
 .item .main{flex:1;min-width:0}
 .item .name{font-weight:500;overflow-wrap:anywhere}
 .item .sub{font-size:13px;color:var(--mute)}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar{height:6px;border-radius:0;background:var(--line);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--gold)}
-.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--acc-ink)}
+.chk{width:22px;height:22px;border-radius:0;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--acc-ink)}
 .chk.on{background:var(--gold);border-color:var(--gold);color:#2a1200}
 .wheel{width:34px;height:34px;flex:none;color:var(--acc)}
 .hd{display:flex;align-items:center;gap:12px}
 .card.verse-card{border-left:5px solid var(--gold)}
-input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input[type=search]{width:100%;padding:12px 14px;border-radius:0;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:0;padding:12px}
 .stat b{display:block;font-family:var(--serif);font-size:26px;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute)}
 #reader{position:fixed;top:0;left:0;right:0;bottom:var(--nav,56px);background:var(--bg);display:none;flex-direction:column;z-index:5;max-width:640px;margin:0 auto}
@@ -72,11 +72,11 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px so
 .more{margin-top:12px;width:100%}
 .note{font-size:13px;color:var(--mute)}
 .src{line-height:1.5;word-break:break-word}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;display:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:0;font-size:14px;z-index:9;display:none}
 .empty{padding:28px 8px;text-align:center;color:var(--mute)}
 .gh{padding:10px 16px;background:var(--bg);font-size:13px;font-weight:700;color:var(--acc);border-bottom:1px solid var(--line);position:sticky;top:0}
 .sect{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:6px 2px -4px}
-textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:10px;margin-top:10px;resize:vertical}
+textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:10px;margin-top:10px;resize:vertical}
 .ext{display:inline-block;margin-top:6px;font-size:14px}
 
 #cardov{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
@@ -84,9 +84,9 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:v
 .cbar{display:flex;align-items:center;height:52px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:600}
 .cbar .rt{flex:1;text-align:center}
 .cprev{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
-.cprev img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.cprev img{max-width:100%;max-height:100%;border-radius:0;box-shadow:0 6px 24px rgba(0,0,0,.28)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 6px;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0;padding:8px 14px;font:inherit;font-size:14px}
 .chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .cact{display:flex;gap:10px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
 .cact .btn{flex:1;justify-content:center}
@@ -94,6 +94,60 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:v
 .acol{display:flex;flex-direction:column;align-items:center;flex:none}
 .imgb{border:0;background:none;color:var(--mute);min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 .imgb svg{width:22px;height:22px}
+
+/* ---- Kanten statt Rundungen ---- */
+:root{--edge:#2b1411}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--edge:#a9775f}}
+:root[data-theme="dark"]{--edge:#a9775f}
+.card,.list,.stat{border:1.5px solid var(--edge)}
+.card.verse-card{border-left:10px solid var(--gold);box-shadow:5px 5px 0 var(--edge)}
+.card.lead p{margin:0 0 10px;line-height:1.55}
+.card.lead p:last-of-type{margin-bottom:14px}
+.btn{border:1.5px solid var(--edge);font-weight:600}
+.btn:active{background:var(--line)}
+.btn.pri{border-color:var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.title{font-weight:700;letter-spacing:-.01em;font-size:30px;line-height:1.15;padding-bottom:8px;border-bottom:3px solid var(--edge);margin-top:2px}
+#reader .title{border-bottom-width:2px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.sect{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:12px;letter-spacing:.14em;margin:10px 0 -6px}
+.sect::after{content:"";flex:1;height:2px;background:var(--edge)}
+nav.tabs{border-top:2px solid var(--edge)}
+nav.tabs button{border-right:1.5px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+nav.tabs button:last-child{border-right:0}
+nav.tabs button[aria-current="page"]{background:var(--acc);color:var(--acc-ink);box-shadow:none;font-weight:700}
+.item{border-bottom:1.5px solid var(--line)}
+.item .name{font-weight:600}
+.item:active{background:var(--bg)}
+.bar{height:9px;border:1.5px solid var(--edge);background:transparent}
+.chk{border:1.5px solid var(--edge)}
+.chk.on{border-color:var(--edge)}
+input[type=search],textarea{border:1.5px solid var(--edge)}
+.stats{gap:0}
+.stat{border-right-width:0}
+.stat:last-child{border-right-width:1.5px}
+.chip{border:1.5px solid var(--edge)}
+.cprev img{box-shadow:6px 6px 0 var(--edge)}
+#rtop,.cbar{border-bottom:2px solid var(--edge)}
+.subh{border-left:6px solid var(--gold);padding-left:10px}
+.toast{border:1.5px solid var(--bg)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border:1.5px solid var(--edge);line-height:1.1;white-space:nowrap}
+.tag.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.st{padding:14px 16px;border-bottom:1.5px solid var(--line)}
+.st:last-child{border-bottom:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.st .sub{font-size:14.5px;color:var(--mute);line-height:1.5;margin-top:4px}
+.st .tg{flex:none;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
+.item.card{border:1.5px solid var(--edge)}
+.tl{margin:0 0 0 10px;border-left:3px solid var(--edge)}
+.ti{position:relative;padding:0 0 24px 22px}
+.ti:last-child{padding-bottom:0}
+.ti::before{content:"";position:absolute;left:-11.5px;top:3px;width:16px;height:16px;background:var(--gold);border:2px solid var(--edge)}
+.ti .when{font-family:var(--serif);font-weight:700;font-size:18px;margin-bottom:5px}
+.ti p{margin:7px 0 0;font-size:15px;line-height:1.55}
+.srcl{padding-left:18px;margin:0;line-height:1.5}
+.srcl li{margin-bottom:6px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -125,18 +179,19 @@ textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:v
 <div class="toast" id="toast" role="status"></div>
 <script>
 const COLS=[
- {k:'mn',n:'Majjhima Nikāya',s:'Mittlere Lehrreden',c:152},
- {k:'dn',n:'Dīgha Nikāya',s:'Lange Lehrreden',c:34},
- {k:'sn',n:'Saṃyutta Nikāya',s:'Nach Themen geordnete Lehrreden',c:1937},
- {k:'an',n:'Aṅguttara Nikāya',s:'Nach Zahlen geordnet, Einerreihe bis Elferreihe',c:2033},
- {k:'dhp',n:'Dhammapada',s:'Verse vom Pfad der Lehre, 423 Verse in Kapiteln',c:26},
- {k:'kp',n:'Khuddakapāṭha',s:'Kleine Lesung: Zuflucht, Regeln, Güte, Segen',c:9},
- {k:'snp',n:'Suttanipāta',s:'Verslehrreden, teils sehr alt',c:73},
- {k:'ud',n:'Udāna',s:'Innige Sprüche mit Rahmengeschichte',c:80},
- {k:'iti',n:'Itivuttaka',s:'So wurde es gesagt',c:112},
- {k:'thag',n:'Theragāthā',s:'Strophen der Mönche',c:264},
- {k:'thig',n:'Therīgāthā',s:'Strophen der Nonnen',c:73}
+ {k:'mn',n:'Majjhima Nikāya',s:'Mittlere Lehrreden',c:152,p:'Sutta Piṭaka, 2. Nikāya'},
+ {k:'dn',n:'Dīgha Nikāya',s:'Lange Lehrreden',c:34,p:'Sutta Piṭaka, 1. Nikāya'},
+ {k:'sn',n:'Saṃyutta Nikāya',s:'Nach Themen geordnete Lehrreden',c:1937,p:'Sutta Piṭaka, 3. Nikāya'},
+ {k:'an',n:'Aṅguttara Nikāya',s:'Nach Zahlen geordnet, Einerreihe bis Elferreihe',c:2033,p:'Sutta Piṭaka, 4. Nikāya'},
+ {k:'dhp',n:'Dhammapada',s:'Verse vom Pfad der Lehre, 423 Verse in Kapiteln',c:26,p:'Khuddaka Nikāya, Buch 2 von 15'},
+ {k:'kp',n:'Khuddakapāṭha',s:'Kleine Lesung: Zuflucht, Regeln, Güte, Segen',c:9,p:'Khuddaka Nikāya, Buch 1 von 15'},
+ {k:'snp',n:'Suttanipāta',s:'Verslehrreden, teils sehr alt',c:73,p:'Khuddaka Nikāya, Buch 5 von 15'},
+ {k:'ud',n:'Udāna',s:'Innige Sprüche mit Rahmengeschichte',c:80,p:'Khuddaka Nikāya, Buch 3 von 15'},
+ {k:'iti',n:'Itivuttaka',s:'So wurde es gesagt',c:112,p:'Khuddaka Nikāya, Buch 4 von 15'},
+ {k:'thag',n:'Theragāthā',s:'Strophen der Mönche',c:264,p:'Khuddaka Nikāya, Buch 8 von 15'},
+ {k:'thig',n:'Therīgāthā',s:'Strophen der Nonnen',c:73,p:'Khuddaka Nikāya, Buch 9 von 15'}
 ];
+const TOTAL={texte:'4.793',woerter:'1,5 Millionen'};
 const SECT=[{n:'Lehrreden',ks:['mn','dn','sn','an']},{n:'Verse und Kurztexte',ks:['dhp','kp','snp','ud','iti','thag','thig']}];
 const PATHS=[
  {n:'Einstieg',d:'Zuflucht, erste Verse, Güte und die erste Lehrrede.',ids:['kp1','dhp1','an3.65','mn61','snp1.8','an8.54','an5.57','mn19','sn56.11']},
@@ -226,22 +281,27 @@ async function vHeute(){
     const nr=dhpStart(t)+gi,txt=g.join(' '),w=txt.split(/\s+/).length;
     if(nr<383&&w>=12&&w<=45&&!NAMEN.test(txt))pool.push({t,gi,g});
   }));
-  const v=pool[dayNo()%pool.length];
+  /* Kapitelweise Rotation: aufeinanderfolgende Tage liegen nie im selben Kapitel, ein Kapitel kehrt erst nach einem ganzen Durchlauf wieder */
+  const chs=a.map(t=>pool.filter(x=>x.t===t)).filter(x=>x.length);
+  const nC=chs.length,dn=dayNo(),gcd=(x,y)=>y?gcd(y,x%y):x;
+  let kk=Math.max(2,Math.round(nC*.382));while(gcd(kk,nC)!==1)kk++;
+  const chap=chs[(dn*kk)%nC],v=chap[Math.floor(dn/nC)%chap.length];
   const ref=refOf(v.t,v.gi),key=keyOf2(v.t.id,v.g);
   const stk=streak();
   let last='';
   if(S.last&&S.last.id){
     const lt=await col(kOf(S.last.id)).then(c=>c.map.get(S.last.id)).catch(()=>null);
-    if(lt)last=`<button class="item card" style="border-radius:14px;border:1px solid var(--line)" data-open="${esc(lt.id)}"><div class="main"><div class="eyebrow">Weiterlesen</div><div class="name">${esc(lt.l)}, ${esc(lt.t.split(' · ').pop())}</div><div class="bar"><i style="width:${Math.round((S.last.frac||0)*100)}%"></i></div></div><span aria-hidden="true">→</span></button>`;
+    if(lt)last=`<button class="item card" data-open="${esc(lt.id)}"><div class="main"><div class="eyebrow">Weiterlesen</div><div class="name">${esc(lt.l)}, ${esc(lt.t.split(' · ').pop())}</div><div class="bar"><i style="width:${Math.round((S.last.frac||0)*100)}%"></i></div></div><span aria-hidden="true">→</span></button>`;
   }
   view.innerHTML=`<div class="stack">
    <div class="hd"><svg class="wheel" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="4" fill="currentColor"/><path d="M20 3v13M20 24v13M3 20h13M24 20h13M8 8l9 9M23 23l9 9M32 8l-9 9M17 23l-9 9"/></svg><div><div class="eyebrow">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1 class="title">Vers des Tages</h1></div></div>
    <div class="card verse-card"><div class="verse">${v.g.map(esc).join('<br>')}</div><div class="ref">${esc(ref)}, ${esc(v.t.t.split(' · ')[1]||'')}</div>
      <div class="vrow"><button class="heart" id="hv" aria-pressed="${isSaved(key)}" aria-label="Vers speichern">${isSaved(key)?'♥':'♡'}</button><button class="btn" id="cv">Kopieren</button><button class="btn" id="iv">Als Bild</button></div><button class="btn pri vread" data-open="${esc(v.t.id)}">Kapitel lesen</button></div>
    ${last}
-   <button class="item card" style="border-radius:14px;border:1px solid var(--line)" data-go="bibliothek"><div class="main"><div class="name">Lesepfade</div><div class="sub">Einstieg, Kernlehre, Meditation und mehr</div></div><span aria-hidden="true">→</span></button>
+   <button class="item card" data-go="bibliothek"><div class="main"><div class="name">Bibliothek</div><div class="sub">Vier große Sammlungen und sieben Khuddaka-Bücher, dazu Lesepfade</div></div><span aria-hidden="true">→</span></button>
+   <button class="item card" data-go="einfuehrung"><div class="main"><div class="name">Woher stammen die Texte?</div><div class="sub">Die drei Körbe, die Sammlungen, die Zeitleiste</div></div><span aria-hidden="true">→</span></button>
    <div class="stats"><div class="stat"><b>${Object.keys(S.read).length}</b><span>Texte gelesen</span></div><div class="stat"><b>${totalMin()}</b><span>Minuten gelesen</span></div><div class="stat"><b>${stk}</b><span>Tage in Folge</span></div></div>
-   <p class="note">Der Vers des Tages wechselt täglich. Er stammt aus dem Dhammapada, ohne die Verse mit Eigennamen und ohne die Brahmanen-Reihe am Ende. Fortschritt und Lieblingsverse bleiben auf diesem Gerät im Browser gespeichert.</p>
+   <p class="note">Der Vers des Tages wechselt täglich und kommt jeden Tag aus einem anderen Kapitel des Dhammapada. Verse mit Eigennamen und das Brahmanen-Kapitel am Ende sind ausgenommen. Fortschritt und Lieblingsverse bleiben auf diesem Gerät im Browser gespeichert.</p>
    <p class="note"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
   </div>`;
   $('#hv').onclick=e=>{toggleSave({key,id:v.t.id,first:v.g[0].slice(0,40),ref,lines:v.g,title:v.t.t});const on=isSaved(key);e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'♥':'♡'};
@@ -253,10 +313,11 @@ async function vHeute(){
 function vBib(){
   const row=c=>{const p=pctRead(c.k);return `<button class="item" data-col="${c.k}"><div class="main"><div class="name">${esc(c.n)}</div><div class="sub">${esc(c.s)} · ${p.c} ${c.k==='dhp'?'Kapitel':'Texte'}</div><div class="bar"><i style="width:${p.p}%"></i></div></div><div class="sub" style="text-align:right;font-variant-numeric:tabular-nums">${p.n}<br>gelesen</div></button>`};
   view.innerHTML=`<div class="stack"><div><div class="eyebrow">Deutsche Übersetzung von Anagarika Sabbamitta</div><h1 class="title">Bibliothek</h1></div>
+  <div class="card verse-card lead"><p><b>Hier liegt der Sutta Piṭaka auf Deutsch.</b> Dīgha, Majjhima, Saṃyutta und Aṅguttara mit allen Gruppen, dazu sieben Bücher des Khuddaka Nikāya: ${TOTAL.texte} Texte mit rund ${TOTAL.woerter} Wörtern.</p><p>Nicht enthalten sind die Ordensregeln (Vinaya), die Systematik (Abhidhamma) und acht weitere Khuddaka-Bücher. Die Lesepfade weiter unten sind nur Wegweiser durch dieselben Sammlungen.</p><button class="btn" data-go="einfuehrung">Woher die Texte stammen →</button></div>
+  ${SECT.map(sc=>`<div class="sect">${sc.n}</div><div class="list">${sc.ks.map(k=>row(byK[k])).join('')}</div>`).join('')}
   <div class="sect">Lesepfade</div>
   <div class="list">${PATHS.map((p,i)=>`<button class="item" data-pfad="${i}"><div class="main"><div class="name">${esc(p.n)}</div><div class="sub">${esc(p.d)}</div></div><div class="sub" style="text-align:right">${p.ids.length} Texte</div></button>`).join('')}</div>
-  <p class="note" style="margin-top:-6px">Eine Auswahl, kein Lehrplan. Der Rest steht in den Sammlungen.</p>
-  ${SECT.map(sc=>`<div class="sect">${sc.n}</div><div class="list">${sc.ks.map(k=>row(byK[k])).join('')}</div>`).join('')}
+  <p class="note" style="margin-top:-6px">Eine Auswahl, kein Lehrplan. Alles darin steht auch in den Sammlungen oben.</p>
   <p class="note">Quelle: SuttaCentral (bilara-data), Lizenz CC0. Die Übersetzung ist modern und frei formuliert, Fachbegriffe sind oft anders wiedergegeben als in wörtlichen Fassungen. Zum Beispiel steht in Dhp 1 "Absicht" für das Pāli mano, meist mit "Geist" übersetzt. Auf jeder Leseseite führt ein Link zum Pāli-Text und zu den Parallelen auf SuttaCentral.</p></div>`;
 }
 let colState={q:'',n:150};
@@ -280,12 +341,91 @@ async function vCol(k){
     $('#cmore').textContent=`Mehr anzeigen (${arr.length-shown.length} weitere)`;
   };
   const p=pctRead(k);
-  view.innerHTML=`<div class="stack"><div><button class="btn" data-go="bibliothek" style="margin-bottom:12px">← Bibliothek</button><div class="eyebrow">${esc(c.s)}</div><h1 class="title">${esc(c.n)}</h1><div class="bar"><i style="width:${p.p}%"></i></div><div class="note" style="margin-top:6px">${p.n} von ${p.c} gelesen</div></div>
+  view.innerHTML=`<div class="stack"><div><button class="btn" data-go="bibliothek" style="margin-bottom:12px">← Bibliothek</button><div class="eyebrow">${esc(c.p)}</div><h1 class="title">${esc(c.n)}</h1><p class="note" style="margin:10px 0 0">${esc(c.s)}. <a href="#einfuehrung">Woher stammt dieser Text?</a></p><div class="bar"><i style="width:${p.p}%"></i></div><div class="note" style="margin-top:6px">${p.n} von ${p.c} gelesen</div></div>
   <input type="search" id="cq" placeholder="Titel, Nummer oder Stichwort suchen" value="${esc(colState.q)}" aria-label="Suchen">
   <div class="list" id="clist"></div><button class="btn more" id="cmore"></button></div>`;
   $('#cq').oninput=e=>{colState.q=e.target.value;colState.n=150;draw()};
   $('#cmore').onclick=()=>{colState.n+=200;draw()};
   draw();
+}
+
+
+/* ---------- Einführung ---------- */
+function vEinf(){
+  const T=(t,on)=>`<span class="tag${on?' on':''}">${t}</span>`;
+  const IN=T('In der App',1),OUT=T('Nicht in der App');
+  const st=(n,d,tg)=>`<div class="st"><div class="sh"><div class="name">${n}</div>${tg?`<div class="tg">${tg}</div>`:''}</div><div class="sub">${d}</div></div>`;
+  const ti=(w,tg,b)=>`<div class="ti"><div class="when">${w}</div><div>${T(tg)}</div><p>${b}</p></div>`;
+  const kh=[
+   ['Khuddakapāṭha','Kleine Lesung','spät',1],['Dhammapada','Verse vom Pfad','früh',1],['Udāna','Innige Sprüche','früh',1],['Itivuttaka','So wurde es gesagt','früh',1],
+   ['Suttanipāta','Verslehrreden','früh',1],['Vimānavatthu','Geschichten von Himmelspalästen','spät',0],['Petavatthu','Geschichten von Hungergeistern','spät',0],
+   ['Theragāthā','Strophen der Mönche','früh',1],['Therīgāthā','Strophen der Nonnen','früh',1],['Jātaka','Geburtsgeschichten','früh',0],['Niddesa','Auslegung zum Suttanipāta','spät',0],
+   ['Paṭisambhidāmagga','Weg der Unterscheidungen','spät',0],['Apadāna','Lebensgeschichten von Heiligen','spät',0],['Buddhavaṃsa','Chronik der Buddhas','spät',0],['Cariyāpiṭaka','Korb des Wandels','spät',0]
+  ];
+  view.innerHTML=`<div class="stack einf">
+  <div><button class="btn" data-go="bibliothek" style="margin-bottom:12px">← Bibliothek</button><div class="eyebrow">Einführung</div><h1 class="title">Woher die Texte stammen</h1></div>
+  <div class="card verse-card lead"><p><b>Kurz gesagt.</b> Die Texte der App gehören zum Sutta Piṭaka, dem Korb der Lehrreden im Pāli-Kanon der Theravāda-Tradition. Nach der Überlieferung wurden sie nach dem Tod des Buddha mündlich weitergegeben und im 1. Jahrhundert v. Chr. auf Sri Lanka zum ersten Mal aufgeschrieben.</p><p>Wie viel davon auf den Buddha selbst zurückgeht, ist unter Fachleuten umstritten. Diese Seite trennt deshalb Überlieferung von Quellenlage.</p></div>
+
+  <div class="sect">Die drei Körbe</div>
+  <div class="list">
+   ${st('Vinaya Piṭaka','Ordensregeln für Mönche und Nonnen, jeweils mit der Geschichte, warum der Buddha die Regel gab. Drei Teile: Suttavibhaṅga, Khandhaka, Parivāra.',OUT)}
+   ${st('Sutta Piṭaka','Die Lehrreden und Verse. Der größte Korb, in fünf Sammlungen (Nikāyas) gegliedert.',IN)}
+   ${st('Abhidhamma Piṭaka','Systematische Erklärung der Lehre, vor allem des Geistes. Sieben Bücher. Nach K. R. Norman jünger als der übrige Kanon.',OUT)}
+  </div>
+
+  <div class="sect">Der Sutta Piṭaka</div>
+  <div class="list">
+   ${st('Dīgha Nikāya','34 lange Lehrreden',IN)}
+   ${st('Majjhima Nikāya','152 mittlere Lehrreden',IN)}
+   ${st('Saṃyutta Nikāya','Nach Themen und Personen geordnet, 56 Gruppen',IN)}
+   ${st('Aṅguttara Nikāya','Nach Zahlen geordnet, von der Einerreihe bis zur Elferreihe',IN)}
+   ${st('Khuddaka Nikāya','Die „kleine Sammlung“: Prosa und Verse unterschiedlichen Alters. 15 Bücher in der thailändischen und sri-lankischen Ausgabe, 18 in der birmanischen. Sieben davon stehen in der App.',T('Teilweise',1))}
+  </div>
+
+  <div class="sect">Die Bücher des Khuddaka</div>
+  <p class="note" style="margin:-4px 0 0">„Früh“ und „spät“ folgt der Zweiteilung von Oliver Abeynayake. Sie ist grob und gilt für ganze Bücher, nicht für jeden einzelnen Text darin.</p>
+  <div class="list">
+   ${kh.map(k=>st(k[0],k[1],T(k[2])+(k[3]?IN:OUT))).join('')}
+   ${st('Nettipakaraṇa, Peṭakopadesa, Milindapañha','Nur in der birmanischen Ausgabe als Khuddaka-Bücher gezählt, sonst nachkanonisch.',OUT)}
+  </div>
+  <p class="note">Dhammapada und Suttanipāta gelten vielen als Teil der ältesten Schicht des Kanons, enthalten aber wenig ausdrücklich Lehrmäßiges. Auch das Suttanipāta ist nicht einheitlich alt.</p>
+
+  <div class="sect">Zeitleiste</div>
+  <div class="tl">
+   ${ti('5. Jh. v. Chr.','Überlieferung','Der Buddha lehrt im Gangesraum. Die Theravāda-Tradition rechnet die mündliche Weitergabe der Lehre ab dieser Zeit. Sein genaues Datum ist umstritten.')}
+   ${ti('Kurz nach seinem Tod','Überlieferung','Erstes Konzil in Rājagaha, drei Monate nach dem Parinibbāna. Ānanda trägt die Lehrreden vor, Upāli die Ordensregeln. Ob es so stattfand, lässt sich nicht belegen.')}
+   ${ti('4. und 3. Jh. v. Chr.','Forschung','Die Gemeinschaft spaltet sich in Schulen. Material, das mehrere Schulen teilen, stammt nach Ansicht vieler Forschender aus der Zeit davor. König Aśoka (304 bis 232 v. Chr.) nennt in einer Inschrift Texte, die damals offenbar schon feststanden. Der Abhidhamma beginnt um 300 v. Chr.')}
+   ${ti('1. Jh. v. Chr.','Überlieferung','Niederschrift auf Sri Lanka, nach der Tradition unter König Vaṭṭagāmaṇī am Alu Vihāra, frühestens 29 bis 17 v. Chr. Das Datum beruht auf einer kurzen Stelle in Dīpavaṃsa und Mahāvaṃsa. Das Aufschreiben geschah wohl schrittweise, mündliche Überlieferung lief weiter.')}
+   ${ti('4. bis 6. Jh. n. Chr.','Quellenlage','Buddhaghosa und andere verfassen Kommentare (Aṭṭhakathā) zu fast dem ganzen Kanon. Sein Visuddhimagga fasst die Theravāda-Auslegung zusammen. Der sri-lankische Kanon wird im 5. oder 6. Jh. stark überarbeitet.')}
+   ${ti('Danach','Quellenlage','Subkommentare (Ṭīkā) folgen. Die ältesten Pāli-Handschriften des Kanons stammen aus dem späten 15. Jh., dazu ein Fragment aus Nepal (8. oder 9. Jh.) und Blätter aus Burma (5. bis 6. Jh.).')}
+  </div>
+
+  <div class="sect">Wie sicher ist das?</div>
+  <div class="list">
+   ${st('Vorsektiererischer Kern','Viele Forschende ordnen das Material, das mehrere frühe Schulen teilen, der Zeit vor der Spaltung im 4. oder 3. Jh. v. Chr. zu.')}
+   ${st('Nah am Buddha','Richard Gombrich hält die Hauptlehren für so stimmig, dass eine Person dahinterstehen dürfte. Bhikkhu Sujato und Bhikkhu Brahmali sehen große Teile schon zu seinen Lebzeiten entstanden. Beide sind Mönche und Verfechter der Echtheit, ihre Position ist nicht Konsens.')}
+   ${st('Skeptisch','Ronald Davidson zweifelt, dass viel vom überlieferten Wortlaut vom historischen Buddha stammt. Gregory Schopen sieht sichere Belege für den Inhalt des Kanons erst im 5. und 6. Jh. n. Chr.')}
+  </div>
+  <p class="note">Die App bezieht dazu keine Position. Sie zeigt die Texte so, wie die Theravāda-Tradition sie überliefert.</p>
+
+  <div class="sect">Außerhalb des Pāli-Kanons</div>
+  <div class="list">
+   ${st('Chinesische Āgamas','Parallelen zu den Nikāyas, aus anderen Schulen überliefert. Das Saṃyukta-āgama wurde 435 bis 436 n. Chr. ins Chinesische übersetzt (Analayo).',OUT)}
+   ${st('Mahāyāna-Sūtras','Gehören zu einer späteren Textschicht mit eigener Überlieferung.',OUT)}
+  </div>
+
+  <div class="sect">Text und Übersetzung</div>
+  <p class="note" style="margin:-4px 0 0">Pāli-Text: Mahāsaṅgīti-Ausgabe (Burmesische Sechste Synode). Deutsche Übersetzung: Anagarika Sabbamitta, veröffentlicht auf SuttaCentral unter CC0. Die Übersetzung ist modern formuliert und weicht bei Fachbegriffen von wörtlichen Fassungen ab. Auf jeder Leseseite führt ein Link zum Pāli-Text.</p>
+
+  <div class="sect">Quellen dieser Seite</div>
+  <ul class="srcl note">
+   <li><a href="https://en.wikipedia.org/wiki/Pali_canon" target="_blank" rel="noopener">Pāli Canon, Wikipedia</a> (Körbe, Konzil, Niederschrift, Forschungspositionen, Kommentare)</li>
+   <li><a href="https://en.wikipedia.org/wiki/Khuddaka_Nik%C4%81ya" target="_blank" rel="noopener">Khuddaka Nikāya, Wikipedia</a> (15 und 18 Bücher, Abeynayake)</li>
+   <li><a href="https://en.wikipedia.org/wiki/Sutta_Nipata" target="_blank" rel="noopener">Sutta Nipāta, Wikipedia</a></li>
+   <li><a href="https://sc-voice.github.io/sc-voice/en/500-intro-de" target="_blank" rel="noopener">Anagarika Sabbamitta, Einführung zur deutschen Übersetzung</a></li>
+   <li><a href="https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/atembetrachtung.pdf" target="_blank" rel="noopener">Analayo, Saṃyukta-āgama (Universität Hamburg)</a></li>
+  </ul>
+  </div>`;
 }
 
 /* ---------- Pfade ---------- */
@@ -524,6 +664,7 @@ async function route(){
   if(h.startsWith('sammlung-')){setTab('bibliothek');await vCol(h.slice(9));view.scrollTop=0;return}
   if(h.startsWith('pfad-')){setTab('bibliothek');await vPfad(+h.slice(5));view.scrollTop=0;return}
   if(h==='bibliothek'){setTab('bibliothek');vBib();view.scrollTop=0;return}
+  if(h==='einfuehrung'){setTab('bibliothek');vEinf();view.scrollTop=0;return}
   if(h==='gespeichert'){setTab('gespeichert');vSaved();view.scrollTop=0;return}
   setTab('heute');await vHeute();view.scrollTop=0;
 }
