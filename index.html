@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* Plan: Kurkuma-Papier und Mönchsrot. Rot für Handlung und Auswahl, Kurkumagold für Fortschritt, Tinte in dunklem Rotbraun. Dunkel: Ochsenblut-Schwarz mit Kurkuma als Akzent. Layout: eine Spalte, untere Tabs, Leseansicht als Vollbild. */
-:root{--bg:#f4e6bf;--card:#fbf3dd;--ink:#2b1411;--mute:#6b4a3d;--line:#e0cb98;--acc:#8e1b1b;--acc-ink:#ffffff;--gold:#d29200;--heart:#b3201a;--serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0d0b;--card:#2a1613;--ink:#f3e6d0;--mute:#c9ac92;--line:#4b2b23;--acc:#f0b429;--acc-ink:#2a1200;--gold:#f0b429;--heart:#ff7d66;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b0d0b;--card:#2a1613;--ink:#f3e6d0;--mute:#c9ac92;--line:#4b2b23;--acc:#f0b429;--acc-ink:#2a1200;--gold:#f0b429;--heart:#ff7d66;color-scheme:dark}
+:root{--bg:#f4e6bf;--card:#fbf3dd;--ink:#2b1411;--mute:#6b4a3d;--line:#e0cb98;--acc:#8e1b1b;--acc-ink:#ffffff;--gold:#d29200;--heart:#b3201a;--serif:"Merriweather","Literata",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1814;--card:#3a2420;--ink:#fff6e6;--mute:#e6d0b6;--line:#7a5242;--acc:#ffc247;--acc-ink:#2a1200;--gold:#ffc247;--heart:#ff9a85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1814;--card:#3a2420;--ink:#fff6e6;--mute:#e6d0b6;--line:#7a5242;--acc:#ffc247;--acc-ink:#2a1200;--gold:#ffc247;--heart:#ff9a85;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -67,7 +67,7 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:0;border:1px solid
 #rbody{flex:1;overflow-y:auto;padding:22px 20px 40px}
 .para{display:flex;gap:6px;align-items:flex-start;margin-bottom:14px}
 .para .t{flex:1;min-width:0;font-family:var(--serif);line-height:1.6}
-.para .n{font-size:13px;color:var(--mute);min-width:44px;padding-top:.55em;font-family:var(--sans)}
+.para .n{font-size:13px;color:var(--mute);min-width:32px;padding-top:.55em;font-family:var(--sans)}
 .para.v .t{padding-left:2px}
 .subh{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--acc);margin:26px 0 12px;text-wrap:balance}
 .para .t.l{line-height:1.55}

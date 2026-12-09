@@ -321,7 +321,7 @@ async function openText(id,first){
   $('#rtitle').textContent=t.l+' '+t.t.split(' · ')[0];
   const poem=k==='dhp';
   const start=poem?dhpStart(t):0;
-  rb.style.fontSize=(18*(S.size||1))+'px';
+  rb.style.fontSize=(17*(S.size||1))+'px';
   const hasEll=t.g.some(g=>Array.isArray(g)&&g.includes('…'));
   let h=`<h2 class="title" style="font-size:24px">${esc(t.t.split(' · ').slice(-1)[0]||t.t)}</h2><div class="eyebrow" style="margin:4px 0 22px">${esc(t.l)} · etwa ${mins(t)} Min.</div>`;
   t.g.forEach((g,gi2)=>{
@@ -368,7 +368,7 @@ rb.addEventListener('click',e=>{
 });
 function closeReader(){$('#reader').classList.remove('open');cur=null}
 $('#rback').onclick=()=>{if(history.length>1&&location.hash.startsWith('#lesen'))history.back();else location.hash='heute'};
-function bumpSize(d){S.size=Math.max(.8,Math.min(1.6,Math.round(((S.size||1)+d)*10)/10));rb.style.fontSize=(18*S.size)+'px';persist()}
+function bumpSize(d){S.size=Math.max(.8,Math.min(1.6,Math.round(((S.size||1)+d)*10)/10));rb.style.fontSize=(17*S.size)+'px';persist()}
 $('#rsmaller').onclick=()=>bumpSize(-.1);$('#rbigger').onclick=()=>bumpSize(.1);
 
 /* ---------- Bildkarten ---------- */
