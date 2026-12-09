@@ -148,6 +148,11 @@ input[type=search],textarea{border:1.5px solid var(--edge)}
 .ti p{margin:7px 0 0;font-size:15px;line-height:1.55}
 .srcl{padding-left:18px;margin:0;line-height:1.5}
 .srcl li{margin-bottom:6px;overflow-wrap:anywhere}
+
+.linkb{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:8px}
+.cons input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+#acct input[type=email],#acct input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);font:inherit}
 </style>
 </head>
 <body>
@@ -207,7 +212,9 @@ let META={counts:{},names:{}};
 const cache={};
 let S={read:{},min:{},saved:[],last:null,days:[],size:1};
 try{const r=localStorage.getItem('dhammatag-v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-function persist(){try{localStorage.setItem('dhammatag-v1',JSON.stringify(S))}catch(e){}}
+function saveLocal(){try{localStorage.setItem('dhammatag-v1',JSON.stringify(S))}catch(e){}}
+function persist(){S.ts=Date.now();saveLocal();if(typeof schedPush==='function')schedPush()}
+function persistQuiet(){saveLocal()}
 const $=s=>document.querySelector(s);
 const view=$('#view');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -301,7 +308,7 @@ async function vHeute(){
    <button class="item card" data-go="bibliothek"><div class="main"><div class="name">Bibliothek</div><div class="sub">Vier große Sammlungen und sieben Khuddaka-Bücher, dazu Lesepfade</div></div><span aria-hidden="true">→</span></button>
    <button class="item card" data-go="einfuehrung"><div class="main"><div class="name">Woher stammen die Texte?</div><div class="sub">Die drei Körbe, die Sammlungen, die Zeitleiste</div></div><span aria-hidden="true">→</span></button>
    <div class="stats"><div class="stat"><b>${Object.keys(S.read).length}</b><span>Texte gelesen</span></div><div class="stat"><b>${totalMin()}</b><span>Minuten gelesen</span></div><div class="stat"><b>${stk}</b><span>Tage in Folge</span></div></div>
-   <p class="note">Der Vers des Tages wechselt täglich und kommt jeden Tag aus einem anderen Kapitel des Dhammapada. Verse mit Eigennamen und das Brahmanen-Kapitel am Ende sind ausgenommen. Fortschritt und Lieblingsverse bleiben auf diesem Gerät im Browser gespeichert.</p>
+   <p class="note">Der Vers des Tages wechselt täglich und kommt jeden Tag aus einem anderen Kapitel des Dhammapada. Verse mit Eigennamen und das Brahmanen-Kapitel am Ende sind ausgenommen. Fortschritt und Lieblingsverse bleiben auf diesem Gerät gespeichert. Mit einem <a href="#gespeichert">Konto</a> stehen sie auch auf anderen Geräten bereit.</p>
    <p class="note"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
   </div>`;
   $('#hv').onclick=e=>{toggleSave({key,id:v.t.id,first:v.g[0].slice(0,40),ref,lines:v.g,title:v.t.t});const on=isSaved(key);e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'♥':'♡'};
@@ -445,9 +452,10 @@ async function vPfad(i){
 
 /* ---------- Gespeichert ---------- */
 function vSaved(){
-  const tools=`<div class="card"><div class="row" style="flex-wrap:wrap"><button class="btn" id="exp">Daten kopieren</button><button class="btn" id="imp">Daten einfügen</button></div><div id="impbox" style="display:none"><textarea id="impta" rows="4" placeholder="Kopierte Daten hier einfügen"></textarea><button class="btn pri" id="impgo" style="margin-top:10px">Übernehmen</button></div><p class="note" style="margin:10px 0 0">Alles liegt nur in diesem Browser. Kopiere die Daten gelegentlich weg, um sie auf ein anderes Gerät zu holen.</p></div>`;
+  const tools=`<div id="acct" class="card"></div><div class="card"><div class="row" style="flex-wrap:wrap"><button class="btn" id="exp">Daten kopieren</button><button class="btn" id="imp">Daten einfügen</button></div><div id="impbox" style="display:none"><textarea id="impta" rows="4" placeholder="Kopierte Daten hier einfügen"></textarea><button class="btn pri" id="impgo" style="margin-top:10px">Übernehmen</button></div><p class="note" style="margin:10px 0 0">Ohne Konto liegt alles nur in diesem Browser. Mit „Daten kopieren“ holst du es auf ein anderes Gerät.</p></div>`;
   if(!S.saved.length){view.innerHTML=`<div class="stack"><h1 class="title">Gespeichert</h1><div class="empty">Noch keine Lieblingsverse.<br>Tippe beim Lesen auf das Herz neben einem Vers oder Abschnitt.</div>${tools}</div>`}
   else view.innerHTML=`<div class="stack"><div><div class="eyebrow">${S.saved.length} gespeichert</div><h1 class="title">Gespeichert</h1></div>${S.saved.map((s,i)=>`<div class="card"><div class="verse ${s.lines.length>6||s.lines.join('').length>260?'prose':''}">${s.lines.map(esc).join('<br>')}</div><div class="ref">${esc(s.ref)}, ${esc((s.title||'').split(' · ').pop())}</div><textarea data-note="${i}" rows="2" placeholder="Eigene Notiz" aria-label="Notiz">${esc(s.note||'')}</textarea><div class="row sp" style="margin-top:8px"><button class="btn" data-copy="${i}">Kopieren</button><button class="btn" data-card="${i}">Als Bild</button><button class="btn" data-open="${esc(s.id)}" data-first="${i}">Im Text lesen</button><button class="heart" data-unsave="${i}" aria-label="Entfernen" aria-pressed="true">♥</button></div></div>`).join('')}${tools}</div>`;
+  refreshAcct();
   $('#exp').onclick=()=>copyText(JSON.stringify({v:1,read:S.read,min:S.min,saved:S.saved,days:S.days}),'Daten kopiert');
   $('#imp').onclick=()=>{const b=$('#impbox');b.style.display=b.style.display==='none'?'block':'none'};
   $('#impgo').onclick=()=>{
@@ -503,7 +511,7 @@ async function openText(id,first){
   const gi=first!=null?t.g.findIndex(g=>Array.isArray(g)&&g[0].slice(0,40)===first):-1;
   if(gi>=0){const el=$('#p'+gi);if(el){el.scrollIntoView({block:'center'});el.style.outline='2px solid var(--acc)';el.style.outlineOffset='4px'}}
   else if(S.last&&S.last.id===id&&S.last.frac>0.02&&S.last.frac<0.98){requestAnimationFrame(()=>{rb.scrollTop=S.last.frac*(rb.scrollHeight-rb.clientHeight)})}
-  S.last={id,frac:S.last&&S.last.id===id?S.last.frac:0};persist();
+  S.last={id,frac:S.last&&S.last.id===id?S.last.frac:0};persistQuiet();
   $('#rdone').onclick=()=>{
     if(S.read[id]){unmarkRead(id)}else{markRead(t);toast('Als gelesen markiert')}
     $('#rdone').textContent=S.read[id]?'Gelesen ✓ (tippen zum Zurücknehmen)':'Als gelesen markieren';
@@ -517,7 +525,7 @@ async function openText(id,first){
 rb.addEventListener('scroll',()=>{
   if(!cur)return;
   const m=rb.scrollHeight-rb.clientHeight;if(m<=0)return;
-  clearTimeout(rb.h);rb.h=setTimeout(()=>{S.last={id:cur.t.id,frac:Math.min(1,rb.scrollTop/m)};persist()},300);
+  clearTimeout(rb.h);rb.h=setTimeout(()=>{S.last={id:cur.t.id,frac:Math.min(1,rb.scrollTop/m)};persistQuiet()},300);
 });
 rb.addEventListener('click',e=>{
   const im=e.target.closest('[data-img]');if(im&&cur){const gi=+im.dataset.img;openCard(cur.t.g[gi],refOf(cur.t,gi));return}
@@ -638,6 +646,121 @@ $('#csave').onclick=()=>{
   catch(e){toast('Bild lang drücken zum Speichern')}
 };
 const IMGICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3L15 13l5 4.5"/></svg>';
+
+
+/* ---------- Konto (Supabase) ---------- */
+const SB={url:'https://suyuahshwsesuvdyzmju.supabase.co',key:'sb_publishable_rc4grSr-YY79IY7U8ObC_A__5cMWwst',google:true,email:false};
+let sb=null,sbUser=null,sbLoading=null,syncT=null,syncing=false,acctStep='idle',acctMail='',acctMsg='',lastSync=null;
+function loadSB(){
+  if(sb)return Promise.resolve(sb);if(sbLoading)return sbLoading;
+  sbLoading=new Promise((res,rej)=>{
+    const sc=document.createElement('script');sc.src='supabase.js';
+    sc.onerror=()=>{sbLoading=null;rej(new Error('load'))};
+    sc.onload=()=>{
+      sb=window.supabase.createClient(SB.url,SB.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'dd-auth'}});
+      sb.auth.onAuthStateChange((ev,ses)=>{
+        sbUser=ses?ses.user:null;sbReady=true;
+        if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){
+          if(ses){setTimeout(()=>{pullSync();if(ev==='SIGNED_IN'&&sessionStorage.getItem('dd-go')){sessionStorage.removeItem('dd-go');location.hash='gespeichert'}},0)}
+        }
+        refreshAcct();
+      });
+      res(sb);
+    };
+    document.head.appendChild(sc);
+  });
+  return sbLoading;
+}
+const hasSession=()=>{try{return !!localStorage.getItem('dd-auth')}catch(e){return false}};
+function snap(){return {v:1,ts:S.ts||0,read:S.read,min:S.min,saved:S.saved,days:S.days,size:S.size,cbg:S.cbg,cfmt:S.cfmt,last:S.last,consent:S.consent||null}}
+function applyRemote(d){['read','min','saved','days','size','cbg','cfmt','last'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(d.consent)S.consent=d.consent;S.ts=d.ts||0;saveLocal()}
+function mergeInto(r){
+  Object.entries(r.read||{}).forEach(([id,dt])=>{if(!S.read[id]||dt>S.read[id])S.read[id]=dt});
+  S.min=Object.assign({},r.min||{},S.min);
+  (r.saved||[]).forEach(x=>{if(x&&x.key&&!isSaved(x.key))S.saved.push(x)});
+  S.days=[...new Set([...(S.days||[]),...(r.days||[])])].sort();
+  ['size','cbg','cfmt'].forEach(k=>{if(S[k]==null&&r[k]!=null)S[k]=r[k]});
+  if(!S.last&&r.last)S.last=r.last;
+}
+async function pushNow(){
+  if(!sb||!sbUser)return;
+  const {error}=await sb.from('user_data').upsert({user_id:sbUser.id,data:snap(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;lastSync=new Date();
+}
+function schedPush(){if(!sb||!sbUser)return;clearTimeout(syncT);syncT=setTimeout(async()=>{if(syncing)return;try{await pushNow()}catch(e){console.error('push '+e.message)}refreshAcct()},4000)}
+async function pullSync(){
+  if(!sb||!sbUser||syncing)return;syncing=true;acctMsg='';
+  try{
+    const {data,error}=await sb.from('user_data').select('data').eq('user_id',sbUser.id).maybeSingle();
+    if(error)throw error;
+    const first=S.syncUid!==sbUser.id;
+    if(!data){S.syncUid=sbUser.id;S.ts=S.ts||Date.now();saveLocal();await pushNow()}
+    else{
+      const r=data.data||{};
+      if(first){mergeInto(r);S.syncUid=sbUser.id;S.ts=Date.now();saveLocal();await pushNow()}
+      else if((r.ts||0)>(S.ts||0)){applyRemote(r);if(!location.hash.startsWith('#lesen'))route()}
+      else if((r.ts||0)<(S.ts||0)){await pushNow()}
+      else lastSync=new Date();
+    }
+    lastSync=new Date();
+  }catch(e){acctMsg='Abgleich fehlgeschlagen: '+(e.message||e)}
+  finally{syncing=false;refreshAcct()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sbUser)pullSync()});
+let sbReady=false;
+function acctInner(){
+  if(!sbUser&&!sbReady&&hasSession())return '<div class="eyebrow">Konto</div><p style="margin:6px 0 0">Wird geladen …</p>';
+  const dp='<a href="datenschutz.html">Datenschutzerklärung</a>';
+  if(sbUser){
+    const t=lastSync?lastSync.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'noch nicht';
+    return `<div class="eyebrow">Konto</div><div class="name" style="margin:4px 0 2px;overflow-wrap:anywhere">${esc(sbUser.email||'Angemeldet')}</div><p class="note" style="margin:0 0 12px">Fortschritt, gespeicherte Verse und Notizen werden abgeglichen. Letzter Abgleich: ${t}.${acctMsg?'<br><b>'+esc(acctMsg)+'</b>':''}</p><div class="row"><button class="btn" id="a-sync">Jetzt abgleichen</button><button class="btn" id="a-out">Abmelden</button></div><p class="note" style="margin:12px 0 0"><button class="linkb" id="a-del">Konto und Serverdaten löschen</button> Die Daten auf diesem Gerät bleiben erhalten.</p>`;
+  }
+  if(acctStep==='idle')return `<div class="eyebrow">Konto</div><p style="margin:6px 0 12px">Mit einem Konto steht dein Fortschritt auf allen Geräten bereit. Ohne Konto funktioniert die App wie bisher.</p><button class="btn pri" id="a-open">Anmelden oder Konto anlegen</button>`;
+  if(acctStep==='code')return `<div class="eyebrow">Code eingeben</div><p style="margin:6px 0 10px">Wir haben einen Code an <b style="overflow-wrap:anywhere">${esc(acctMail)}</b> geschickt. Er gilt kurz. Prüfe auch den Spam-Ordner.</p><input type="text" id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code aus der E-Mail" aria-label="Code"><div class="row" style="margin-top:10px"><button class="btn pri" id="a-verify">Bestätigen</button><button class="btn" id="a-back">Zurück</button></div>${acctMsg?'<p class="note" style="margin:10px 0 0"><b>'+esc(acctMsg)+'</b></p>':''}`;
+  return `<div class="eyebrow">Anmelden</div>
+   <label class="cons"><input type="checkbox" id="a-cons"><span>Ich willige ein, dass mein Lesefortschritt, meine gespeicherten Verse und Notizen auf einem Server in der EU gespeichert werden. Mir ist bewusst, dass daraus Rückschlüsse auf mein Interesse an Religion möglich sind. Ich kann die Einwilligung jederzeit widerrufen, indem ich mein Konto lösche. Mehr in der ${dp}.</span></label>
+   ${SB.google?'<button class="btn" id="a-google" style="width:100%;margin-top:12px">Mit Google anmelden</button>':''}
+   ${SB.email?`<div style="margin-top:12px"><input type="email" id="a-mail" autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse" value="${esc(acctMail)}"><button class="btn pri" id="a-send" style="width:100%;margin-top:10px">Code per E-Mail senden</button></div>`:''}
+   <button class="linkb" id="a-back" style="margin-top:12px">Abbrechen</button>${acctMsg?'<p class="note" style="margin:10px 0 0"><b>'+esc(acctMsg)+'</b></p>':''}`;
+}
+function refreshAcct(){const el=$('#acct');if(!el)return;el.innerHTML=acctInner();bindAcct()}
+function needConsent(){const c=$('#a-cons');if(c&&!c.checked){acctMsg='Bitte stimme zuerst zu.';refreshAcct();return false}S.consent=new Date().toISOString();saveLocal();return true}
+function bindAcct(){
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('#a-open',()=>{acctStep='form';acctMsg='';refreshAcct()});
+  on('#a-back',()=>{acctStep='idle';acctMsg='';refreshAcct()});
+  on('#a-google',async()=>{
+    if(!needConsent())return;
+    try{await loadSB();sessionStorage.setItem('dd-go','1');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
+    catch(e){acctMsg='Anmeldung mit Google nicht möglich: '+(e.message||e);refreshAcct()}
+  });
+  on('#a-send',async()=>{
+    const m=($('#a-mail').value||'').trim();
+    if(!/^\S+@\S+\.\S+$/.test(m)){acctMsg='Bitte gib eine gültige E-Mail-Adresse ein.';refreshAcct();return}
+    if(!needConsent())return;
+    acctMail=m;$('#a-send').disabled=true;$('#a-send').textContent='Sende …';
+    try{await loadSB();const {error}=await sb.auth.signInWithOtp({email:m,options:{shouldCreateUser:true}});if(error)throw error;acctStep='code';acctMsg=''}
+    catch(e){acctMsg='E-Mail konnte nicht gesendet werden: '+(e.message||e)}
+    refreshAcct();
+  });
+  on('#a-verify',async()=>{
+    const c=($('#a-code').value||'').replace(/\s/g,'');
+    if(c.length<6){acctMsg='Bitte gib den ganzen Code ein.';refreshAcct();return}
+    $('#a-verify').disabled=true;
+    try{const {error}=await sb.auth.verifyOtp({email:acctMail,token:c,type:'email'});if(error)throw error;acctStep='idle';acctMsg='';toast('Angemeldet')}
+    catch(e){acctMsg='Der Code ist falsch oder abgelaufen.'}
+    refreshAcct();
+  });
+  on('#a-sync',()=>{pullSync().then(()=>toast('Abgeglichen'))});
+  on('#a-out',async()=>{try{clearTimeout(syncT);await pushNow().catch(()=>0);await sb.auth.signOut()}catch(e){}sbUser=null;acctStep='idle';refreshAcct();toast('Abgemeldet')});
+  on('#a-del',async()=>{
+    if(!confirm('Konto und alle Serverdaten endgültig löschen? Die Daten auf diesem Gerät bleiben erhalten.'))return;
+    try{clearTimeout(syncT);const {error}=await sb.rpc('delete_my_account');if(error)throw error;await sb.auth.signOut({scope:'local'});sbUser=null;delete S.syncUid;saveLocal();acctStep='idle';toast('Konto gelöscht')}
+    catch(e){acctMsg='Löschen fehlgeschlagen: '+(e.message||e)}
+    refreshAcct();
+  });
+}
+if(hasSession()||/[?&]code=/.test(location.search))loadSB().catch(()=>{});
 
 /* ---------- Routing ---------- */
 let pendingFirst=null;
