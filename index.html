@@ -456,7 +456,7 @@ function vSaved(){
   if(!S.saved.length){view.innerHTML=`<div class="stack"><h1 class="title">Gespeichert</h1><div class="empty">Noch keine Lieblingsverse.<br>Tippe beim Lesen auf das Herz neben einem Vers oder Abschnitt.</div>${tools}</div>`}
   else view.innerHTML=`<div class="stack"><div><div class="eyebrow">${S.saved.length} gespeichert</div><h1 class="title">Gespeichert</h1></div>${S.saved.map((s,i)=>`<div class="card"><div class="verse ${s.lines.length>6||s.lines.join('').length>260?'prose':''}">${s.lines.map(esc).join('<br>')}</div><div class="ref">${esc(s.ref)}, ${esc((s.title||'').split(' · ').pop())}</div><textarea data-note="${i}" rows="2" placeholder="Eigene Notiz" aria-label="Notiz">${esc(s.note||'')}</textarea><div class="row sp" style="margin-top:8px"><button class="btn" data-copy="${i}">Kopieren</button><button class="btn" data-card="${i}">Als Bild</button><button class="btn" data-open="${esc(s.id)}" data-first="${i}">Im Text lesen</button><button class="heart" data-unsave="${i}" aria-label="Entfernen" aria-pressed="true">♥</button></div></div>`).join('')}${tools}</div>`;
   refreshAcct();
-  $('#exp').onclick=()=>copyText(JSON.stringify({v:1,read:S.read,min:S.min,saved:S.saved,days:S.days}),'Daten kopiert');
+  $('#exp').onclick=()=>copyText(JSON.stringify({v:1,read:S.read,min:S.min,saved:S.saved,days:S.days,size:S.size,cbg:S.cbg,cfmt:S.cfmt,last:S.last,consent:S.consent||null}),'Daten kopiert');
   $('#imp').onclick=()=>{const b=$('#impbox');b.style.display=b.style.display==='none'?'block':'none'};
   $('#impgo').onclick=()=>{
     try{
@@ -661,7 +661,7 @@ function loadSB(){
       sb.auth.onAuthStateChange((ev,ses)=>{
         sbUser=ses?ses.user:null;sbReady=true;
         if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){
-          if(ses){setTimeout(()=>{pullSync();if(ev==='SIGNED_IN'&&sessionStorage.getItem('dd-go')){sessionStorage.removeItem('dd-go');location.hash='gespeichert'}},0)}
+          if(ses){try{const cc=sessionStorage.getItem('dd-cons');if(cc&&ev==='SIGNED_IN'){S.consent=cc;sessionStorage.removeItem('dd-cons');saveLocal()}}catch(e){}setTimeout(()=>{pullSync();if(ev==='SIGNED_IN'&&sessionStorage.getItem('dd-go')){sessionStorage.removeItem('dd-go');location.hash='gespeichert'}},0)}
         }
         refreshAcct();
       });
@@ -724,7 +724,7 @@ function acctInner(){
    <button class="linkb" id="a-back" style="margin-top:12px">Abbrechen</button>${acctMsg?'<p class="note" style="margin:10px 0 0"><b>'+esc(acctMsg)+'</b></p>':''}`;
 }
 function refreshAcct(){const el=$('#acct');if(!el)return;el.innerHTML=acctInner();bindAcct()}
-function needConsent(){const c=$('#a-cons');if(c&&!c.checked){acctMsg='Bitte stimme zuerst zu.';refreshAcct();return false}S.consent=new Date().toISOString();saveLocal();return true}
+function needConsent(){const c=$('#a-cons');if(c&&!c.checked){acctMsg='Bitte stimme zuerst zu.';refreshAcct();return false}try{sessionStorage.setItem('dd-cons',new Date().toISOString()+' v2026-12')}catch(e){}return true}
 function bindAcct(){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on('#a-open',()=>{acctStep='form';acctMsg='';refreshAcct()});
@@ -752,7 +752,7 @@ function bindAcct(){
     refreshAcct();
   });
   on('#a-sync',()=>{pullSync().then(()=>toast('Abgeglichen'))});
-  on('#a-out',async()=>{try{clearTimeout(syncT);await pushNow().catch(()=>0);await sb.auth.signOut()}catch(e){}sbUser=null;acctStep='idle';refreshAcct();toast('Abgemeldet')});
+  on('#a-out',async()=>{try{clearTimeout(syncT);await pushNow().catch(()=>0);await sb.auth.signOut({scope:'local'})}catch(e){}sbUser=null;acctStep='idle';refreshAcct();toast('Abgemeldet')});
   on('#a-del',async()=>{
     if(!confirm('Konto und alle Serverdaten endgültig löschen? Die Daten auf diesem Gerät bleiben erhalten.'))return;
     try{clearTimeout(syncT);const {error}=await sb.rpc('delete_my_account');if(error)throw error;await sb.auth.signOut({scope:'local'});sbUser=null;delete S.syncUid;saveLocal();acctStep='idle';toast('Konto gelöscht')}
